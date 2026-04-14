@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://www.52diy.top/weixin01.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DA14585 Bluetooth Time Synchronization</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 2rem;
+            color: white;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        /* Device control area */
+        .device-control {
+            text-align: center;
+        }
+
+        /* Image parameter settings */
+        .image-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .setting-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .setting-group select,
+        .setting-group input[type="range"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .setting-group input[type="range"] {
+            padding: 0;
+        }
+
+        /* File selection */
+        .file-input {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            max-width: 300px;
+            font-size: 14px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+
+        input[type="file"]:hover {
+            background: #f0f0f0;
+        }
+
+        /* Button styles */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            background: #0078d7;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 120, 215, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 120, 215, 0.4);
+        }
+
+        button:disabled {
+            background: #bbb;
+            color: #eee;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Ensure disabled control-btn buttons display in gray */
+        button.control-btn:disabled {
+            background: #bbb;
+            color: #eee;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Status display */
+        #status {
+            background: #2d3748;
+            color: #48bb78;
+            font-size: 12px;
+            font-family: monospace;
+            border-radius: 8px;
+            padding: 16px;
+            min-height: 120px;
+            text-align: left;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        /* Progress bar */
+        #progress {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4299e1, #48bb78);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Code editor */
+        .code-editor {
+            margin: 20px 0;
+        }
+
+        .code-editor h3 {
+            margin: 0 0 12px 0;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            font-size: 12px;
+            font-family: monospace;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            background: #fafafa;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #0078d7;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 120, 215, 0.1);
+        }
+
+        /* Additional button styles */
+        button.generate-btn {
+            background: #48bb78;
+        }
+
+        button.upload-btn {
+            background: #ed8936;
+        }
+
+        button.control-btn {
+            background: #667eea;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .image-settings {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>DA14585 Bluetooth Image Upload</h1>
+
+        <!-- Mode selection card -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #4a5568;">Mode Selection</h2>
+
+            <div style="margin-bottom: 16px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="margin: 0 0 8px 0; color: #4a5568; font-size: 14px; font-weight: 600;">Current Time</h3>
+                <div id="currentTime" style="font-size: 18px; font-weight: 600; color: #2d3748;">2026-04-14 12:41:01</div>
+            </div>
+
+            <div class="buttons">
+                <button id="connectBtn" class="control-btn">Connect Device</button>
+                <button id="disconnectBtn" disabled="" class="control-btn">Disconnect Device</button>
+                <button id="syncTimeBtn" disabled="" class="control-btn">Sync Time First</button>
+                <button id="imageModeBtn" disabled="" class="control-btn">Image Mode</button>
+                <button id="timeModeBtn" disabled="" class="control-btn">Time Mode</button>
+                <button id="calendarModeBtn" disabled="" class="control-btn">Calendar Mode</button>
+            </div>
+        </div>
+
+        <!-- Image transfer card -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #4a5568;">Image Transfer</h2>
+
+            <div class="file-input">
+                <input type="file" id="imageFile" accept="image/*">
+            </div>
+
+            <div class="buttons" style="display: none;">
+                <button id="sendBtn" disabled="">Full Upload Flow</button>
+                <button id="writeImageBtn" disabled="">Write Image Data</button>
+                <button id="displayImageBtn" disabled="">Display Image</button>
+                <button id="saveImageBtn" disabled="">Save to Flash</button>
+                <button id="clearBtn" disabled="">Clear Display</button>
+            </div>
+        </div>
+
+        <!-- Image processing card -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #4a5568;">Image Processing</h2>
+
+            <div class="image-settings" style="display: none;">
+                <div class="setting-group">
+                    <label for="canvasSize">Canvas Size</label>
+                    <select id="canvasSize">
+                        <option value="256x128">256x128</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="colorMode">Color Mode</label>
+                    <select id="colorMode">
+                        <option value="mono">Monochrome</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="dithering">Dithering Algorithm</label>
+                    <select id="dithering">
+                        <option value="none">None</option>
+                        <option value="ordered">Ordered Dithering</option>
+                        <option value="floyd-steinberg">Floyd-Steinberg</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="ditherIntensity">Dither Intensity</label>
+                    <input type="range" id="ditherIntensity" min="0" max="2" step="0.1" value="1.0">
+                </div>
+                <div class="setting-group">
+                    <label for="brightness">Brightness</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100">
+                </div>
+                <div class="setting-group">
+                    <label for="contrast">Contrast</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100">
+                </div>
+                <div class="setting-group">
+                    <label for="mtu">MTU</label>
+                    <select id="mtu">
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="confirmInterval">Confirmation Interval</label>
+                    <input type="range" id="confirmInterval" min="0" max="100" value="20">
+                </div>
+            </div>
+
+            <!-- Image preview feature -->
+            <div style="margin: 20px 0; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="margin-bottom: 16px; color: #4a5568;">Image Preview</h3>
+                <div style="display: flex; justify-content: center; align-items: center;">
+                    <canvas id="imagePreview" width="256" height="128" style="border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);"></canvas>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="generateCodeBtn" class="generate-btn">Generate Image Code</button>
+                <button id="uploadCodeBtn" disabled="" class="upload-btn">Upload Generated Code</button>
+            </div>
+
+            <div id="progress">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Code editor card -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #4a5568;">Image Code Editing</h2>
+
+            <div class="code-editor">
+                <h3>Generated Image Code (Editable)</h3>
+                <textarea id="imageCode" placeholder="Generated image code will appear here..."></textarea>
+            </div>
+        </div>
+
+        <!-- Status display card -->
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #4a5568;">Device Status</h2>
+            <div id="status">Waiting for connection...</div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const connectBtn = document.getElementById('connectBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const writeImageBtn = document.getElementById('writeImageBtn');
+        const displayImageBtn = document.getElementById('displayImageBtn');
+        const saveImageBtn = document.getElementById('saveImageBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const disconnectBtn = document.getElementById('disconnectBtn');
+        const generateCodeBtn = document.getElementById('generateCodeBtn');
+        const uploadCodeBtn = document.getElementById('uploadCodeBtn');
+        const imageFile = document.getElementById('imageFile');
+        const status = document.getElementById('status');
+        const progressBar = document.getElementById('progress-bar');
+        const imageCode = document.getElementById('imageCode');
+        const imagePreview = document.getElementById('imagePreview');
+
+        // Debug: check whether generateCodeBtn was obtained correctly
+        console.log('DOM elements loaded:');
+        console.log('generateCodeBtn:', generateCodeBtn);
+        console.log('generateCodeBtn exists:', !!generateCodeBtn);
+
+        // Ensure event listeners are bound properly
+        if (generateCodeBtn) {
+            console.log('generateCodeBtn event listener will be bound');
+        } else {
+            console.error('generateCodeBtn element does not exist, cannot bind event listener');
+        }
+
+        // Current time display
+        const currentTimeElement = document.getElementById('currentTime');
+
+        // Mode selection buttons
+        const syncTimeBtn = document.getElementById('syncTimeBtn');
+        const imageModeBtn = document.getElementById('imageModeBtn');
+        const timeModeBtn = document.getElementById('timeModeBtn');
+        const calendarModeBtn = document.getElementById('calendarModeBtn');
+
+        // Newly added UI elements
+        const canvasSize = document.getElementById('canvasSize');
+        const colorMode = document.getElementById('colorMode');
+        const brightness = document.getElementById('brightness');
+        const contrast = document.getElementById('contrast');
+        const dithering = document.getElementById('dithering');
+        const ditherIntensity = document.getElementById('ditherIntensity');
+        const mtu = document.getElementById('mtu');
+        const confirmInterval = document.getElementById('confirmInterval');
+
+        // Image processing parameters
+        let imageParams = {
+            brightness: 100,
+            contrast: 100,
+            dithering: 'none',
+            ditherIntensity: 1.0,
+            mtu: 50,
+            confirmInterval: 20
+        };
+
+        // Update current time display
+        function updateCurrentTime () {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            currentTimeElement.textContent = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+
+        // Update once at initialization
+        updateCurrentTime();
+        // Set timer to update every second
+        setInterval(updateCurrentTime, 1000);
+
+        // Update image preview
+        async function updateImagePreview () {
+            const file = imageFile.files[0];
+            const ctx = imagePreview.getContext('2d');
+
+            try {
+                if (file) {
+                    // If a file is selected, process and display the image
+                    const image = await createImageBitmap(file);
+                    const resizedImageData = resizeImage(image, 256, 128);
+                    const ditheredImageData = applyDithering(resizedImageData, imageParams.dithering, imageParams.ditherIntensity);
+
+                    // Apply brightness and contrast adjustments
+                    const data = new Uint8Array(ditheredImageData.data);
+                    const brightnessFactor = imageParams.brightness / 100;
+                    const contrastFactor = imageParams.contrast / 100;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        let r = data[i];
+                        let g = data[i + 1];
+                        let b = data[i + 2];
+
+                        // Apply brightness and contrast adjustment
+                        r = Math.round((r - 128) * contrastFactor + 128) * brightnessFactor;
+                        g = Math.round((g - 128) * contrastFactor + 128) * brightnessFactor;
+                        b = Math.round((b - 128) * contrastFactor + 128) * brightnessFactor;
+
+                        // Ensure values remain within 0-255
+                        r = Math.max(0, Math.min(255, r));
+                        g = Math.max(0, Math.min(255, g));
+                        b = Math.max(0, Math.min(255, b));
+
+                        data[i] = r;
+                        data[i + 1] = g;
+                        data[i + 2] = b;
+                    }
+
+                    // Create a new ImageData object
+                    const processedImageData = new ImageData(new Uint8ClampedArray(data), ditheredImageData.width, ditheredImageData.height);
+
+                    // Draw to preview canvas
+                    ctx.putImageData(processedImageData, 0, 0);
+                } else {
+                    // If no file is selected, create a blank canvas
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(0, 0, imagePreview.width, imagePreview.height);
+                }
+            } catch (error) {
+                console.error('Preview update failed:', error);
+            }
+        }
+
+        // Listen for parameter changes
+        brightness.addEventListener('input', (e) => {
+            imageParams.brightness = parseInt(e.target.value);
+            updateImagePreview();
+        });
+
+        contrast.addEventListener('input', (e) => {
+            imageParams.contrast = parseInt(e.target.value);
+            updateImagePreview();
+        });
+
+        dithering.addEventListener('change', (e) => {
+            imageParams.dithering = e.target.value;
+            updateImagePreview();
+        });
+
+        ditherIntensity.addEventListener('input', (e) => {
+            imageParams.ditherIntensity = parseFloat(e.target.value);
+            updateImagePreview();
+        });
+
+        mtu.addEventListener('change', (e) => {
+            imageParams.mtu = parseInt(e.target.value);
+        });
+
+        confirmInterval.addEventListener('input', (e) => {
+            imageParams.confirmInterval = parseInt(e.target.value);
+        });
+
+        // Update preview when file is selected
+        imageFile.addEventListener('change', updateImagePreview);
+
+        // Store generated image data for later upload
+        let generatedImageData = null;
+
+        // Device info - use Service 2 UUID because Bluetooth time sync succeeded using this service
+        const SERVICE_UUID = '00001f10-0000-1000-8000-00805f9b34fb';
+        const CHARACTERISTIC_UUID = '00001f1f-0000-1000-8000-00805f9b34fb';
+
+        // Image parameters
+        // Device EPD buffer is 256x128, corresponding to 4096 bytes (1 byte = 8 pixels)
+        const IMAGE_WIDTH = 256; // EPD buffer width
+        const IMAGE_HEIGHT = 128; // EPD buffer height
+        const DISPLAY_WIDTH = 250; // Actual EPD display width
+        const DISPLAY_HEIGHT = 122; // Actual EPD display height
+        // Fixed buffer size is 4096 bytes, 1 byte corresponds to 8 pixels
+        const BUFFER_SIZE = 4096;
+        const MTU_SIZE = 50; // BLE MTU size to improve transfer efficiency
+
+        // Command definitions
+        const CMD_CLEAR_DISPLAY = 0x00;
+        const CMD_DISPLAY_IMAGE = 0x01;
+        const CMD_SET_BYTE_POS = 0x02;
+        const CMD_WRITE_DATA = 0x03;
+        const CMD_SAVE_IMAGE = 0x04;
+        const CMD_SET_MODE = 0x05;
+        const CMD_SET_IMAGE_SIZE = 0x06;
+
+        // Bluetooth-related variables
+        let device, server, service, characteristic;
+
+        // Service 2 UUID, used for image transfer
+        const SERVICE_2_UUID = '00001f10-0000-1000-8000-00805f9b34fb';
+        const CHARACTERISTIC_2_UUID = '00001f1f-0000-1000-8000-00805f9b34fb';
+
+        // Update status
+        const updateStatus = msg => {
+            status.textContent += msg + '\n';
+            console.log(msg);
+        };
+
+        // Update progress
+        function updateProgress (percent) {
+            progressBar.style.width = percent + '%';
+        }
+
+        // Connect device
+        connectBtn.onclick = async () => {
+            try {
+                status.textContent = ''; // Clear status
+                updateStatus('Requesting Bluetooth device...');
+
+                // Check whether the browser supports Web Bluetooth API
+                if (!navigator.bluetooth) {
+                    updateStatus('Error: Your browser does not support Web Bluetooth API. Please use Chrome or Edge.');
+                    return;
+                }
+
+                // Request Bluetooth device
+                device = await navigator.bluetooth.requestDevice({
+                    filters: [{ namePrefix: "DLG-" }],
+                    optionalServices: [SERVICE_2_UUID] // Add Service 2 UUID
+                });
+                updateStatus('Device found: ' + device.name);
+
+                // Connect GATT server
+                updateStatus('Connecting to GATT server...');
+                server = await device.gatt.connect();
+                updateStatus('GATT server connected successfully');
+
+                // After successful connection, add disconnect listener
+                device.addEventListener('gattserverdisconnected', () => {
+                    updateStatus('Device disconnected');
+                    disconnectBtn.onclick(); // Call disconnect handler to update button states
+                });
+
+                updateStatus('Fetching all services...');
+
+                // Get all services from the device
+                const services = await server.getPrimaryServices();
+                updateStatus('Device has ' + services.length + ' services');
+
+                // Iterate through all services and show service UUIDs and characteristics
+                for (let i = 0; i < services.length; i++) {
+                    const service = services[i];
+                    const serviceUuid = service.uuid;
+                    updateStatus('Service ' + (i + 1) + ' UUID: ' + serviceUuid);
+
+                    // Get all characteristics for that service
+                    try {
+                        const characteristics = await service.getCharacteristics();
+                        updateStatus('  This service has ' + characteristics.length + ' characteristics');
+                        for (let j = 0; j < characteristics.length; j++) {
+                            const characteristic = characteristics[j];
+                            const charUuid = characteristic.uuid;
+                            updateStatus('  Characteristic ' + (j + 1) + ' UUID: ' + charUuid);
+
+                            // Show characteristic properties
+                            const properties = characteristic.properties;
+                            const propArray = [];
+                            if (properties.broadcast) propArray.push('broadcast');
+                            if (properties.read) propArray.push('read');
+                            if (properties.writeWithoutResponse) propArray.push('writeWoResp');
+                            if (properties.write) propArray.push('write');
+                            if (properties.notify) propArray.push('notify');
+                            if (properties.indicate) propArray.push('indicate');
+                            updateStatus('  Characteristic properties: ' + propArray.join(', '));
+                        }
+                    } catch (e) {
+                        updateStatus('  Unable to get characteristics: ' + e.message);
+                    }
+                }
+
+                // Now try connecting to Service 2, because previous time sync code succeeded using this service
+                updateStatus('\nAttempting to connect to Service 2...');
+                service = await server.getPrimaryService(SERVICE_2_UUID);
+                updateStatus('Service 2 connected successfully');
+
+                updateStatus('Getting characteristic...');
+                characteristic = await service.getCharacteristic(CHARACTERISTIC_2_UUID);
+                updateStatus('Characteristic obtained successfully!');
+                updateStatus('Connection successful!');
+
+                // Update button states
+                if (connectBtn) connectBtn.disabled = true;
+                if (sendBtn) sendBtn.disabled = false;
+                if (writeImageBtn) writeImageBtn.disabled = false;
+                if (displayImageBtn) displayImageBtn.disabled = false;
+                if (saveImageBtn) saveImageBtn.disabled = false;
+                if (clearBtn) clearBtn.disabled = false;
+                if (disconnectBtn) disconnectBtn.disabled = false;
+                // Enable mode selection buttons
+                if (syncTimeBtn) syncTimeBtn.disabled = false;
+                if (imageModeBtn) imageModeBtn.disabled = false;
+                if (timeModeBtn) timeModeBtn.disabled = false;
+                if (calendarModeBtn) calendarModeBtn.disabled = false;
+
+                // Add connected class to change button color
+                if (syncTimeBtn) syncTimeBtn.classList.add('connected');
+                if (imageModeBtn) imageModeBtn.classList.add('connected');
+                if (timeModeBtn) timeModeBtn.classList.add('connected');
+                if (calendarModeBtn) calendarModeBtn.classList.add('connected');
+            } catch (e) {
+                updateStatus('Connection failed: ' + e);
+                updateStatus('Error details: ' + e.stack);
+
+                // Provide hints based on error type
+                if (e.name === 'NotFoundError') {
+                    updateStatus('Hint: No matching device found. Ensure the device is on and its name starts with "DLG-".');
+                } else if (e.name === 'SecurityError') {
+                    updateStatus('Hint: No Bluetooth device access permission. Check browser settings.');
+                } else if (e.name === 'NetworkError') {
+                    updateStatus('Hint: Network error. Ensure the device is within range.');
+                }
+            }
+        };
+
+        // Disconnect
+        disconnectBtn.onclick = async () => {
+            if (device && device.gatt.connected) {
+                device.gatt.disconnect();
+                updateStatus('Device disconnected');
+            }
+
+            // Update button states
+            if (connectBtn) connectBtn.disabled = false;
+            if (sendBtn) sendBtn.disabled = true;
+            if (writeImageBtn) writeImageBtn.disabled = true;
+            if (displayImageBtn) displayImageBtn.disabled = true;
+            if (saveImageBtn) saveImageBtn.disabled = true;
+            if (clearBtn) clearBtn.disabled = true;
+            if (disconnectBtn) disconnectBtn.disabled = true;
+            if (uploadCodeBtn) uploadCodeBtn.disabled = true;
+            // Disable mode selection buttons
+            if (syncTimeBtn) syncTimeBtn.disabled = true;
+            if (imageModeBtn) imageModeBtn.disabled = true;
+            if (timeModeBtn) timeModeBtn.disabled = true;
+            if (calendarModeBtn) calendarModeBtn.disabled = true;
+
+            // Remove connected class and restore original button colors
+            if (syncTimeBtn) syncTimeBtn.classList.remove('connected');
+            if (imageModeBtn) imageModeBtn.classList.remove('connected');
+            if (timeModeBtn) timeModeBtn.classList.remove('connected');
+            if (calendarModeBtn) calendarModeBtn.classList.remove('connected');
+        };
+
+        // Delay helper
+        const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Send timestamp function
+        async function sendTimestamp (unixTime) {
+            // Build packet: 0xDD + 4-byte timestamp (big-endian)
+            const buffer = new Uint8Array(5);
+            buffer[0] = 0xDD;
+            buffer[1] = (unixTime >> 24) & 0xFF;
+            buffer[2] = (unixTime >> 16) & 0xFF;
+            buffer[3] = (unixTime >> 8) & 0xFF;
+            buffer[4] = unixTime & 0xFF;
+            updateStatus('Sending data: ' + Array.from(buffer).map(b => b.toString(16).padStart(2, '0')).join(' '));
+            try {
+                await characteristic.writeValue(buffer);
+                updateStatus('Send successful');
+            } catch (e) {
+                updateStatus('Send failed: ' + e);
+                throw e;
+            }
+        }
+
+        // Sync time first button event
+        syncTimeBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                // Get current timestamp (seconds) and add 8 hours (8*3600 seconds)
+                const now = Math.floor(Date.now() / 1000);
+                const nowWith8Hours = now + 8 * 3600;
+                updateStatus('Current timestamp: ' + now);
+                updateStatus('After adding 8 hours: ' + nowWith8Hours);
+
+                // Send time sync command (using timestamp plus 8 hours)
+                await sendTimestamp(nowWith8Hours);
+                updateStatus('Time sync successful!');
+
+                // Wait 200ms, then send update command
+                await delay(200);
+                await sendCommand(0xE2); // Send update command
+                updateStatus('Update command sent successfully!');
+            } catch (e) {
+                updateStatus('Operation failed: ' + e);
+            }
+        };
+
+        // Image mode button event
+        imageModeBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                await sendCommand(0xE1, [0]);
+                updateStatus('Switched to Image Mode');
+
+                // Wait 200ms, then send update command
+                await delay(200);
+                await sendCommand(0xE2); // Send update command
+                updateStatus('Update command sent successfully!');
+            } catch (e) {
+                updateStatus('Operation failed: ' + e);
+            }
+        };
+
+        // Time mode button event
+        timeModeBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                await sendCommand(0xE1, [2]);
+                updateStatus('Switched to Time Mode');
+
+                // Wait 200ms, then send update command
+                await delay(200);
+                await sendCommand(0xE2); // Send update command
+                updateStatus('Update command sent successfully!');
+            } catch (e) {
+                updateStatus('Operation failed: ' + e);
+            }
+        };
+
+        // Calendar mode button event
+        calendarModeBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                await sendCommand(0xE1, [1]);
+                updateStatus('Switched to Calendar Mode');
+
+                // Wait 200ms, then send update command
+                await delay(200);
+                await sendCommand(0xE2); // Send update command
+                updateStatus('Update command sent successfully!');
+            } catch (e) {
+                updateStatus('Operation failed: ' + e);
+            }
+        };
+
+        // Send command
+        async function sendCommand (command, data = []) {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return false;
+            }
+
+            try {
+                const buffer = new Uint8Array([command, ...data]);
+                updateStatus('Sending data: ' + Array.from(buffer).map(b => b.toString(16).padStart(2, '0')).join(' '));
+                await characteristic.writeValue(buffer);
+                updateStatus('Send successful');
+                return true;
+            } catch (error) {
+                updateStatus('Command send failed: ' + error);
+                console.error('Command send failed:', error);
+                return false;
+            }
+        }
+
+        // Clear display
+        clearBtn.onclick = async () => {
+            await sendCommand(CMD_CLEAR_DISPLAY, [0xFF]);
+        };
+
+        // Display image (separate operation)
+        displayImageBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                updateStatus('Displaying image...');
+                await sendCommand(CMD_DISPLAY_IMAGE);
+                updateStatus('Display image command sent successfully!');
+            } catch (error) {
+                updateStatus('Display image failed: ' + error);
+                console.error('Display image failed:', error);
+            }
+        };
+
+        // Save image to Flash (separate operation)
+        saveImageBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                updateStatus('Saving image...');
+                await sendCommand(CMD_SAVE_IMAGE);
+                updateStatus('Save image command sent successfully!');
+            } catch (error) {
+                updateStatus('Save image failed: ' + error);
+                console.error('Save image failed:', error);
+            }
+        };
+
+        // Write image data (separate operation)
+        writeImageBtn.onclick = async () => {
+            const file = imageFile.files[0];
+            if (!file) {
+                updateStatus('Please select an image');
+                return;
+            }
+
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            try {
+                updateStatus('Processing image...');
+
+                // Read the image file
+                const image = await createImageBitmap(file);
+
+                // Resize the image
+                const resizedImageData = resizeImage(image, IMAGE_WIDTH, IMAGE_HEIGHT);
+
+                // Convert to EPD data format
+                const epdData = convertImageToEPDData(resizedImageData);
+
+                // Store generated data for later editing
+                generatedImageData = epdData;
+
+                // Display the data in the editor box
+                const codeStr = imageDataToString(epdData);
+                imageCode.value = codeStr;
+
+                // Enable upload button
+                uploadCodeBtn.disabled = false;
+
+                updateStatus('Sending image data...');
+                updateProgress(0);
+
+                // 1. Set image size
+                await sendCommand(CMD_SET_IMAGE_SIZE, [
+                    (epdData.length >> 24) & 0xFF,
+                    (epdData.length >> 16) & 0xFF,
+                    (epdData.length >> 8) & 0xFF,
+                    epdData.length & 0xFF
+                ]);
+
+                // 2. Send data in chunks
+                let offset = 0;
+                let chunkCount = 0;
+                const totalChunks = Math.ceil(epdData.length / (imageParams.mtu - 3));
+
+                while (offset < epdData.length) {
+                    const chunkSize = Math.min(imageParams.mtu - 3, epdData.length - offset);
+                    const chunk = epdData.slice(offset, offset + chunkSize);
+
+                    // Build packet (command + high offset byte + low offset byte + data)
+                    const dataPacket = new Uint8Array(3 + chunkSize);
+                    dataPacket[0] = CMD_WRITE_DATA;
+                    dataPacket[1] = (offset >> 8) & 0xFF;
+                    dataPacket[2] = offset & 0xFF;
+                    dataPacket.set(chunk, 3);
+
+                    // Send packet
+                    await sendCommand(dataPacket[0], Array.from(dataPacket.slice(1)));
+
+                    offset += chunkSize;
+                    chunkCount++;
+
+                    // Update progress
+                    const progress = Math.round((offset / epdData.length) * 100);
+                    updateProgress(progress);
+                    updateStatus(`Sending image data... ${progress}%`);
+
+                    // Wait briefly to prevent data loss
+                    await new Promise(resolve => setTimeout(resolve, imageParams.confirmInterval));
+                }
+
+                updateStatus('Image data write successful!');
+                updateProgress(100);
+
+            } catch (error) {
+                updateStatus('Write image data failed: ' + error);
+                console.error('Write image data failed:', error);
+            }
+        };
+
+        // Resize image to ensure 256x128 resolution
+        function resizeImage (image, width, height) {
+            // Device actually displays 256x128, so generate this fixed resolution
+            const targetWidth = 256;
+            const targetHeight = 128;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+
+            const ctx = canvas.getContext('2d');
+
+            // First draw a white background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+            // Draw the image at the target resolution
+            ctx.drawImage(image, 0, 0, targetWidth, targetHeight);
+
+            return ctx.getImageData(0, 0, targetWidth, targetHeight);
+        }
+
+        // Apply dithering algorithm
+        function applyDithering (imageData, ditherType, intensity) {
+            const width = imageData.width;
+            const height = imageData.height;
+            const data = new Uint8Array(imageData.data);
+            const output = new Uint8Array(data.length);
+
+            // Copy the original data
+            output.set(data);
+
+            if (ditherType === 'none') {
+                return imageData;
+            }
+
+            // Floyd-Steinberg dithering algorithm
+            if (ditherType === 'floyd-steinberg') {
+                for (let y = 0; y < height; y++) {
+                    for (let x = 0; x < width; x++) {
+                        const index = (y * width + x) * 4;
+                        const oldR = output[index];
+                        const oldG = output[index + 1];
+                        const oldB = output[index + 2];
+
+                        // Convert to grayscale
+                        const oldGray = Math.round(0.299 * oldR + 0.587 * oldG + 0.114 * oldB);
+
+                        // Apply dithering
+                        const newGray = oldGray < 128 ? 0 : 255;
+                        const error = (oldGray - newGray) * intensity;
+
+                        // Write new values back
+                        const newR = newGray;
+                        const newG = newGray;
+                        const newB = newGray;
+
+                        output[index] = newR;
+                        output[index + 1] = newG;
+                        output[index + 2] = newB;
+
+                        // Spread error
+                        const errorSpread = [
+                            { x: 1, y: 0, factor: 7 / 16 },
+                            { x: -1, y: 1, factor: 3 / 16 },
+                            { x: 0, y: 1, factor: 5 / 16 },
+                            { x: 1, y: 1, factor: 1 / 16 }
+                        ];
+
+                        for (const spread of errorSpread) {
+                            const nx = x + spread.x;
+                            const ny = y + spread.y;
+                            if (nx >= 0 && nx < width && ny < height) {
+                                const nIndex = (ny * width + nx) * 4;
+                                output[nIndex] = Math.max(0, Math.min(255, output[nIndex] + error * spread.factor));
+                                output[nIndex + 1] = Math.max(0, Math.min(255, output[nIndex + 1] + error * spread.factor));
+                                output[nIndex + 2] = Math.max(0, Math.min(255, output[nIndex + 2] + error * spread.factor));
+                            }
+                        }
+                    }
+                }
+            }
+            // Ordered dithering algorithm
+            else if (ditherType === 'ordered') {
+                // 4x4 dithering matrix
+                const ditherMatrix = [
+                    [0, 8, 2, 10],
+                    [12, 4, 14, 6],
+                    [3, 11, 1, 9],
+                    [15, 7, 13, 5]
+                ];
+                const matrixSize = 4;
+
+                for (let y = 0; y < height; y++) {
+                    for (let x = 0; x < width; x++) {
+                        const index = (y * width + x) * 4;
+                        const oldR = output[index];
+                        const oldG = output[index + 1];
+                        const oldB = output[index + 2];
+
+                        // Convert to grayscale
+                        const oldGray = Math.round(0.299 * oldR + 0.587 * oldG + 0.114 * oldB);
+
+                        // Apply ordered dithering
+                        const matrixX = x % matrixSize;
+                        const matrixY = y % matrixSize;
+                        const threshold = (ditherMatrix[matrixY][matrixX] / (matrixSize * matrixSize)) * 255 * intensity;
+
+                        const newGray = oldGray < threshold ? 0 : 255;
+
+                        // Write new values back
+                        const newR = newGray;
+                        const newG = newGray;
+                        const newB = newGray;
+
+                        output[index] = newR;
+                        output[index + 1] = newG;
+                        output[index + 2] = newB;
+                    }
+                }
+            }
+
+            // Create a new ImageData object
+            const newImageData = new ImageData(new Uint8ClampedArray(output), width, height);
+            return newImageData;
+        }
+
+        // Convert image to data format suitable for EPD display (image2lcd vertical scan monochrome mode)
+        function convertImageToEPDData (imageData) {
+            // Device uses a 256x128 buffer
+            const targetWidth = 256;
+            const targetHeight = 128;
+
+            // Get image processing parameters
+            const brightnessFactor = imageParams.brightness / 100;
+            const contrastFactor = imageParams.contrast / 100;
+
+            // Create temporary ImageData for processing
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = targetWidth;
+            tempCanvas.height = targetHeight;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.putImageData(imageData, 0, 0);
+
+            // Get original image data
+            let data = tempCtx.getImageData(0, 0, targetWidth, targetHeight);
+            const pixelData = new Uint8Array(data.data);
+
+            // Apply brightness and contrast adjustments
+            for (let i = 0; i < pixelData.length; i += 4) {
+                let r = pixelData[i];
+                let g = pixelData[i + 1];
+                let b = pixelData[i + 2];
+
+                // Apply brightness and contrast adjustment
+                r = Math.round((r - 128) * contrastFactor + 128) * brightnessFactor;
+                g = Math.round((g - 128) * contrastFactor + 128) * brightnessFactor;
+                b = Math.round((b - 128) * contrastFactor + 128) * brightnessFactor;
+
+                // Ensure values remain within 0-255
+                r = Math.max(0, Math.min(255, r));
+                g = Math.max(0, Math.min(255, g));
+                b = Math.max(0, Math.min(255, b));
+
+                pixelData[i] = r;
+                pixelData[i + 1] = g;
+                pixelData[i + 2] = b;
+            }
+
+            // Update temporary canvas image data
+            data.data.set(pixelData);
+            tempCtx.putImageData(data, 0, 0);
+
+            // Apply dithering algorithm
+            const ditheredImageData = applyDithering(data, imageParams.dithering, imageParams.ditherIntensity);
+
+            // Create output buffer (fixed 4096 bytes)
+            const epdData = new Uint8Array(BUFFER_SIZE);
+
+            // Ensure data is initialized to 0
+            epdData.fill(0);
+
+            // Get dithered image data
+            const ditheredData = ditheredImageData.data;
+
+            // image2lcd vertical scan mode: iterate x columns first, then y rows
+            // Every 8 vertical pixels form one byte, high bit first
+            // Data format: 16 bytes per 8 rows (128 rows / 8 = 16), arranged left to right, top to bottom vertically
+            for (let x = 0; x < targetWidth; x++) {
+                for (let y = 0; y < targetHeight; y += 8) {
+                    // Each byte contains 8 vertical pixels
+                    let byte = 0;
+                    for (let bit = 0; bit < 8; bit++) {
+                        // Ensure y + bit does not exceed range
+                        if (y + bit < targetHeight) {
+                            const index = ((y + bit) * targetWidth + x) * 4;
+
+                            // Get RGB values (dithered to black and white)
+                            const r = ditheredData[index];
+
+                            // Convert to EPD pixel value (0=black, 1=white)
+                            // Inverse handling: grayscale < 128 becomes white (0), >= 128 becomes black (1)
+                            const epdPixel = r < 128 ? 0 : 1;
+
+                            // Set the corresponding bit in the byte (high bit first)
+                            byte |= (epdPixel << (7 - bit));
+                        }
+                    }
+
+                    // Calculate position in EPD data
+                    // Each column has 16 bytes (128 rows / 8 = 16), so column offset is x * 16
+                    // Row offset is (y / 8), because each 8 rows form one byte
+                    const epdIndex = x * (targetHeight / 8) + (y / 8);
+                    epdData[epdIndex] = byte;
+                }
+            }
+
+            return epdData;
+        }
+
+        // Convert Uint8Array to editable string format
+        function imageDataToString (epdData) {
+            let str = '';
+            for (let i = 0; i < epdData.length; i++) {
+                str += '0x' + epdData[i].toString(16).padStart(2, '0');
+                if (i < epdData.length - 1) {
+                    str += ',';
+                    // Newline every 16 bytes for readability
+                    if ((i + 1) % 16 === 0) {
+                        str += '\n';
+                    } else {
+                        str += ' ';
+                    }
+                }
+            }
+            return str;
+        }
+
+        // Convert edited string back to Uint8Array
+        function stringToImageData (str) {
+            // First remove braces or brackets, then match all 0xXX or 0Xxx formatted hex numbers
+            const cleanStr = str.replace(/[\[\]{}]/g, '');
+            // Match all 0xXX or 0Xxx formatted hex numbers (case-insensitive)
+            const matches = cleanStr.match(/0[xX][0-9a-fA-F]{2}/g) || [];
+
+            if (matches.length === 0) {
+                throw new Error('No valid 0xXX or 0Xxx formatted data found');
+            }
+
+            const result = new Uint8Array(matches.length);
+            for (let i = 0; i < matches.length; i++) {
+                // Remove the 0x or 0X prefix and parse the value
+                result[i] = parseInt(matches[i].substring(2), 16);
+            }
+            return result;
+        }
+
+        // Generate image code
+        generateCodeBtn.onclick = async () => {
+            // First check all required DOM elements exist
+            console.log('Checking DOM elements:');
+            console.log('generateCodeBtn:', generateCodeBtn);
+            console.log('imageFile:', imageFile);
+            console.log('imageCode:', imageCode);
+            console.log('uploadCodeBtn:', uploadCodeBtn);
+            console.log('status:', status);
+
+            const file = imageFile.files[0];
+            if (!file) {
+                updateStatus('Please select an image');
+                return;
+            }
+
+            try {
+                updateStatus('Generating image code...');
+
+                // Check IMAGE_WIDTH and IMAGE_HEIGHT are defined
+                console.log('IMAGE_WIDTH:', IMAGE_WIDTH);
+                console.log('IMAGE_HEIGHT:', IMAGE_HEIGHT);
+
+                // Read the image file
+                updateStatus('Reading image file...');
+                const image = await createImageBitmap(file);
+                console.log('Image file read successfully, image:', image);
+
+                // Resize the image
+                updateStatus('Resizing image...');
+                const resizedImageData = resizeImage(image, IMAGE_WIDTH, IMAGE_HEIGHT);
+                console.log('Image resized successfully, resizedImageData:', resizedImageData);
+
+                // Convert to EPD data format
+                updateStatus('Converting to EPD data format...');
+                const epdData = convertImageToEPDData(resizedImageData);
+                console.log('EPD data format conversion successful, epdData:', epdData);
+
+                // Store generated data for later use
+                generatedImageData = epdData;
+
+                // Convert to string format and display
+                updateStatus('Converting to string format...');
+                const codeStr = imageDataToString(epdData);
+                console.log('String conversion successful, codeStr length:', codeStr.length);
+
+                if (imageCode) {
+                    imageCode.value = codeStr;
+                    console.log('Code has been displayed in the textarea');
+                } else {
+                    console.error('imageCode element does not exist');
+                }
+
+                // Enable upload-related buttons
+                if (uploadCodeBtn) {
+                    uploadCodeBtn.disabled = false;
+                    console.log('uploadCodeBtn enabled');
+                } else {
+                    console.error('uploadCodeBtn element does not exist');
+                }
+
+                updateStatus('Image code generated successfully! You can:\n1. Click "Upload Generated Code" to complete the full flow\n2. Manually run: Write Image Data → Display Image → Save Image to Flash');
+
+            } catch (error) {
+                console.error('Generate image code failed:', error);
+                console.error('Error details:', error.stack);
+                updateStatus('Generate image code failed: ' + error);
+                updateStatus('Error details: ' + error.stack);
+            }
+        };
+
+        // Upload modified code
+        uploadCodeBtn.onclick = async () => {
+            if (!characteristic) {
+                updateStatus('Please connect the device first');
+                return;
+            }
+
+            const codeStr = imageCode.value;
+            if (!codeStr.trim()) {
+                updateStatus('Please generate or edit image code');
+                return;
+            }
+
+            try {
+                updateStatus('Parsing modified code...');
+
+                // Convert string back to Uint8Array
+                const epdData = stringToImageData(codeStr);
+
+                updateStatus('Sending image data...');
+                updateProgress(0);
+
+                // 1. Set image size
+                await sendCommand(CMD_SET_IMAGE_SIZE, [
+                    (epdData.length >> 24) & 0xFF,
+                    (epdData.length >> 16) & 0xFF,
+                    (epdData.length >> 8) & 0xFF,
+                    epdData.length & 0xFF
+                ]);
+
+                // 2. Send data in chunks
+                let offset = 0;
+                let chunkCount = 0;
+                const totalChunks = Math.ceil(epdData.length / (imageParams.mtu - 3));
+
+                while (offset < epdData.length) {
+                    const chunkSize = Math.min(imageParams.mtu - 3, epdData.length - offset);
+                    const chunk = epdData.slice(offset, offset + chunkSize);
+
+                    // Build packet (command + high offset byte + low offset byte + data)
+                    const dataPacket = new Uint8Array(3 + chunkSize);
+                    dataPacket[0] = CMD_WRITE_DATA;
+                    dataPacket[1] = (offset >> 8) & 0xFF;
+                    dataPacket[2] = offset & 0xFF;
+                    dataPacket.set(chunk, 3);
+
+                    // Send packet
+                    await sendCommand(dataPacket[0], Array.from(dataPacket.slice(1)));
+
+                    offset += chunkSize;
+                    chunkCount++;
+
+                    // Update progress
+                    const progress = Math.round((offset / epdData.length) * 100);
+                    updateProgress(progress);
+                    updateStatus(`Sending image data... ${progress}%`);
+
+                    // Wait briefly to prevent data loss
+                    await new Promise(resolve => setTimeout(resolve, imageParams.confirmInterval));
+                }
+
+                // 3. Display image
+                updateStatus('Displaying image...');
+                await sendCommand(CMD_DISPLAY_IMAGE);
+
+                // 4. Save image to SPI Flash
+                updateStatus('Saving image...');
+                await sendCommand(CMD_SAVE_IMAGE);
+
+                updateStatus('Modified image code uploaded successfully!');
+                updateProgress(100);
+
+            } catch (error) {
+                updateStatus('Upload modified code failed: ' + error);
+                console.error('Upload modified code failed:', error);
+            }
+        };
+
+        // Send image
+        sendBtn.onclick = async () => {
+            const file = imageFile.files[0];
+            if (!file) {
+                updateStatus('Please select an image');
+                return;
+            }
+
+            try {
+                updateStatus('Processing image...');
+
+                // Read the image file
+                const image = await createImageBitmap(file);
+
+                // Resize the image
+                const resizedImageData = resizeImage(image, IMAGE_WIDTH, IMAGE_HEIGHT);
+
+                // Convert to EPD data format
+                const epdData = convertImageToEPDData(resizedImageData);
+
+                // Store generated data for later editing
+                generatedImageData = epdData;
+
+                // Display data in editor box
+                const codeStr = imageDataToString(epdData);
+                imageCode.value = codeStr;
+
+                // Enable upload button
+                uploadCodeBtn.disabled = false;
+
+                updateStatus('Sending image data...');
+                updateProgress(0);
+
+                // 1. Set image size
+                await sendCommand(CMD_SET_IMAGE_SIZE, [
+                    (epdData.length >> 24) & 0xFF,
+                    (epdData.length >> 16) & 0xFF,
+                    (epdData.length >> 8) & 0xFF,
+                    epdData.length & 0xFF
+                ]);
+
+                // 2. Send data in chunks
+                let offset = 0;
+                let chunkCount = 0;
+                const totalChunks = Math.ceil(epdData.length / (MTU_SIZE - 3));
+
+                while (offset < epdData.length) {
+                    const chunkSize = Math.min(MTU_SIZE - 3, epdData.length - offset);
+                    const chunk = epdData.slice(offset, offset + chunkSize);
+
+                    // Build packet (command + high offset byte + low offset byte + data)
+                    const dataPacket = new Uint8Array(3 + chunkSize);
+                    dataPacket[0] = CMD_WRITE_DATA;
+                    dataPacket[1] = (offset >> 8) & 0xFF;
+                    dataPacket[2] = offset & 0xFF;
+                    dataPacket.set(chunk, 3);
+
+                    // Send packet
+                    await sendCommand(dataPacket[0], Array.from(dataPacket.slice(1)));
+
+                    offset += chunkSize;
+                    chunkCount++;
+
+                    // Update progress
+                    const progress = Math.round((offset / epdData.length) * 100);
+                    updateProgress(progress);
+                    updateStatus(`Sending image data... ${progress}%`);
+
+                    // Wait briefly to prevent data loss
+                    await new Promise(resolve => setTimeout(resolve, 20));
+                }
+
+                // 3. Display image
+                updateStatus('Displaying image...');
+                await sendCommand(CMD_DISPLAY_IMAGE);
+
+                // 4. Save image to SPI Flash
+                updateStatus('Saving image...');
+                await sendCommand(CMD_SAVE_IMAGE);
+
+                updateStatus('Image sent successfully!');
+                updateProgress(100);
+
+            } catch (error) {
+                updateStatus('Send image failed: ' + error);
+                console.error('Send image failed:', error);
+            }
+        };
+
+        // Disconnect if the device is still connected when the page unloads
+        window.addEventListener('beforeunload', () => {
+            if (device && device.gatt.connected) {
+                device.gatt.disconnect();
+            }
+        });
+    </script>
+
+
+<veepn-lock-screen><template shadowrootmode="open"><style>html{box-sizing:border-box;text-size-adjust:100%;word-break:normal;tab-size:4}*,:before,:after{background-repeat:no-repeat;box-sizing:border-box}:before,:after{text-decoration:inherit;vertical-align:inherit}*{padding:0;margin:0}hr{overflow:visible;height:0;color:inherit;border:0;border-top:1px solid}details,main{display:block}summary{display:list-item}small{font-size:80%}[hidden]{display:none!important}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}a{background-color:transparent}a:active,a:hover{outline-width:0}code,kbd,pre,samp{font-family:monospace}pre{font-size:1em}b,strong{font-weight:bolder}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-color:inherit;text-indent:0}iframe{border-style:none}input{border-radius:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{appearance:none}textarea{overflow:auto;resize:vertical}button,input,optgroup,select,textarea{font:inherit;color:inherit}optgroup{font-weight:700}button{overflow:visible}button,select{text-transform:none}button,[type=button],[type=reset],[type=submit],[role=button]{cursor:pointer}button::-moz-focus-inner,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{border-style:none;padding:0}button,html [type=button],[type=reset],[type=submit]{appearance:auto}button,input,select,textarea{background-color:transparent;border-style:none}button:-moz-focusring,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{outline:1px dotted ButtonText}select{appearance:none}a:focus,button:focus,input:focus,select:focus,textarea:focus{outline-width:0}select::-ms-expand{display:none}select::-ms-value{color:currentcolor}legend{border:0;color:inherit;display:table;white-space:normal;max-width:100%}::-webkit-file-upload-button{appearance:auto;color:inherit;font:inherit}[disabled]{cursor:default}img{border-style:none}progress{vertical-align:baseline}[aria-busy=true]{cursor:progress}[aria-controls]{cursor:pointer}[aria-disabled=true]{cursor:default}ul,ol{list-style-type:none}figure{margin:0}@keyframes slide-in{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.gradient-blue{background:radial-gradient(106.41% 128.47% at 50.15% 128.47%,#23abff,#3066ff)}.gradient-green{background:radial-gradient(92.26% 118.88% at 50.15% .13%,#00c3c3,#00aab3)}.gradient-purple{background:radial-gradient(165.12% 115.56% at 50.15% .13%,#a15aff,#00a0eb)}.bg-blue{background-color:#f2f5ff}.bg-purple{background-color:#f7f0ff}.bg-green{background-color:#ebffed}.lock-screen{font-family:FigtreeVF,sans-serif;letter-spacing:normal;position:fixed;z-index:2147483638;right:24px;bottom:24px;width:327px;border-radius:24px;overflow:hidden;box-shadow:0 24px 32px #00000014;animation:slide-in .3s ease-in-out forwards}.lock-screen__content{position:relative;padding:24px 24px 64px}.lock-screen__close{position:absolute;top:16px;right:16px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;opacity:.5}.lock-screen__label{height:26px;width:fit-content;border-radius:50px;background-color:#fff3;padding-inline:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px;line-height:18px;margin:-8px auto 16px}.lock-screen__title{color:#fff;text-align:center;font-size:20px;line-height:28px;font-weight:600;margin-bottom:8px}.lock-screen__description{color:#f5f6f7;text-align:center;font-size:14px;line-height:20px}.lock-screen__description b{font-weight:600}.lock-screen__card{position:relative;z-index:1;margin-top:-44px;background-color:#fff;border-radius:24px;padding:32px 20px 20px}.lock-screen__inner{margin-bottom:24px}.lock-screen__submit{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;height:40px;width:100%;border-radius:12px;padding-inline:16px;background-color:#f70;color:#fff;margin-bottom:16px}.lock-screen__skip{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;color:#82829c;margin-inline:auto}.price-card{border:1px solid #f2f2fc;background:linear-gradient(254.14deg,#fafbff .04%,#f5f8ff 100.04%);border-radius:24px;padding:24px 28px}.price-card__label{color:#4a5764;text-align:center;font-size:14px;line-height:20px;text-transform:uppercase;margin-bottom:16px}.price-card__price{display:flex;justify-content:center;align-items:flex-start;column-gap:2px;margin-bottom:12px}.price-card__currency{color:#515478;font-size:18px;line-height:28px}.price-card__number{color:#14142a;text-align:center;font-size:64px;line-height:54px}.price-card__wrap{display:flex;flex-direction:column}.price-card__decimal{color:#515478;font-size:18px;line-height:28px;font-weight:600}.price-card__period{color:#515478;font-size:14px;line-height:20px;margin-top:-6px}.price-card__discount{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.price-card__discount-divider{position:absolute;z-index:0;top:50%;left:0;width:100%;height:1px;background-color:#dbe2f9;transform:translateY(-50%)}.price-card__discount-icon{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%)}.price-card__discount-text{position:relative;z-index:2;color:#fff;font-size:12px;font-weight:600;line-height:18px}.price-card__features{display:flex;align-items:center;justify-content:center;column-gap:16px}.price-card__feature{color:#222e3a;font-size:14px;line-height:20px;display:flex;align-items:center;gap:6px}.price-card__feature:before{content:"";display:block;width:4px;height:4px;background-color:#20df9e;border-radius:50%;flex-shrink:0}.features-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.features-list__item{display:flex;flex-direction:column;align-items:center;gap:6px}.features-list__icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}.features-list__text{color:#293a53;text-align:center;font-size:16px;line-height:24px;letter-spacing:-.1px}</style></template><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></veepn-lock-screen></body></html>
